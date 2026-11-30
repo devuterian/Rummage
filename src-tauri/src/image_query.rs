@@ -165,7 +165,7 @@ pub async fn paste_image<R: Runtime>(
             ApiError::BAD_REQUEST,
             trs!(
                 "请粘贴图片文件。",
-                "이미지 파일만 붙여넣을 수 있어요.",
+                "이미지 파일만 붙여넣을 수 있습니다.",
                 "Paste an image file."
             ),
         )
@@ -182,7 +182,7 @@ pub async fn paste_image<R: Runtime>(
             ApiError::BAD_REQUEST,
             trs!(
                 "无法读取粘贴的图片。",
-                "붙여넣은 이미지를 읽을 수 없어요.",
+                "붙여넣은 이미지를 읽을 수 없습니다.",
                 "Couldn't read the pasted image."
             ),
         )
@@ -203,7 +203,7 @@ pub async fn paste_image<R: Runtime>(
             ApiError::INTERNAL,
             trs!(
                 "无法保存粘贴的图片。",
-                "붙여넣은 이미지를 저장할 수 없어요.",
+                "붙여넣은 이미지를 저장할 수 없습니다.",
                 "Couldn't save the pasted image."
             ),
         ));
