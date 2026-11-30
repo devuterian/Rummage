@@ -300,7 +300,7 @@ export default function SearchPage({ coreStatus, setup, setupError, onSetup, onS
       e.preventDefault()
       const file = files.map((i) => i.getAsFile()).find((f) => f && (IMAGE_NAME.test(f.name) || IMAGE_TYPE.test(f.type)))
       if (!file) {
-        showToast('请粘贴图片文件')
+        showToast(t('请粘贴图片文件'))
         return
       }
       new Promise<string>((resolve, reject) => {
@@ -314,7 +314,7 @@ export default function SearchPage({ coreStatus, setup, setupError, onSetup, onS
         .catch((err) => {
           console.warn('无法读取粘贴的图片：', err)
           // 读不出文件内容（如复制后文件被移走）时浏览器给出的是英文说明
-          showToast(trimPeriod(err instanceof DOMException ? '无法读取粘贴的图片' : errorMessage(err, '无法读取粘贴的图片')), 'error')
+          showToast(trimPeriod(err instanceof DOMException ? t('无法读取粘贴的图片') : errorMessage(err, t('无法读取粘贴的图片'))), 'error')
         })
     }
     window.addEventListener('paste', onPaste)

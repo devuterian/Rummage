@@ -4,6 +4,7 @@ import type { AgentInfo } from '../types'
 import { isAndroid, isTauri } from '../lib/platform'
 import { SKILL_LABEL } from '../components/settings/AgentTab'
 import { showToast } from '../components/Toast'
+import { getLang, t } from '../lib/i18n'
 
 let started = false
 
@@ -29,7 +30,9 @@ export function useSkillAutoUpdate() {
           }
         }
         showToast(
-          failed.length ? `Skill 自动更新失败（${failed.join('、')}），可在「设置 → Agent」中手动更新` : 'Skill 已更新到当前版本',
+          failed.length
+            ? t('Skill 自动更新失败（{names}），可在「设置 → Agent」中手动更新', { names: failed.map((n) => t(n)).join(getLang() === 'zh' ? '、' : ', ') })
+            : t('Skill 已更新到当前版本'),
           failed.length ? 'error' : 'success',
         )
       })

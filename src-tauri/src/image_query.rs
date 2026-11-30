@@ -11,7 +11,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use base64::Engine;
-use rummage_proto::ApiError;
+use rummage_proto::{ApiError, trs};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, Runtime, Window};
 
@@ -160,8 +160,16 @@ pub async fn paste_image<R: Runtime>(
     name: String,
     mime: String,
 ) -> Result<ImageQuery, ApiError> {
-    let name =
-        paste_name(&name, &mime).ok_or_else(|| error(ApiError::BAD_REQUEST, "请粘贴图片文件。"))?;
+    let name = paste_name(&name, &mime).ok_or_else(|| {
+        error(
+            ApiError::BAD_REQUEST,
+            trs!(
+                "请粘贴图片文件。",
+                "이미지 파일만 붙여넣을 수 있어요.",
+                "Paste an image file."
+            ),
+        )
+    })?;
     let bytes = tauri::async_runtime::spawn_blocking(move || {
         base64::engine::general_purpose::STANDARD.decode(data)
     })
@@ -169,7 +177,16 @@ pub async fn paste_image<R: Runtime>(
     .ok()
     .and_then(Result::ok)
     .filter(|b| !b.is_empty())
-    .ok_or_else(|| error(ApiError::BAD_REQUEST, "无法读取粘贴的图片。"))?;
+    .ok_or_else(|| {
+        error(
+            ApiError::BAD_REQUEST,
+            trs!(
+                "无法读取粘贴的图片。",
+                "붙여넣은 이미지를 읽을 수 없어요.",
+                "Couldn't read the pasted image."
+            ),
+        )
+    })?;
     // 每张图片放在单独的子目录中，文件名保持原样
     static SEQ: AtomicU64 = AtomicU64::new(0);
     let root = paste_dir(app.state::<DataDir>().dir()?);
@@ -182,7 +199,14 @@ pub async fn paste_image<R: Runtime>(
     };
     if let Err(err) = written {
         log::warn!("无法保存粘贴的图片：{err}");
-        return Err(error(ApiError::INTERNAL, "无法保存粘贴的图片。"));
+        return Err(error(
+            ApiError::INTERNAL,
+            trs!(
+                "无法保存粘贴的图片。",
+                "붙여넣은 이미지를 저장할 수 없어요.",
+                "Couldn't save the pasted image."
+            ),
+        ));
     }
     let tokens = app.state::<ImageTokens>();
     let query = tokens.insert(path);
