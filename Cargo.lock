@@ -5068,8 +5068,9 @@ dependencies = [
 
 [[package]]
 name = "rummage"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
+ "base64 0.22.1",
  "dunce",
  "flate2",
  "jni 0.22.4",
@@ -5107,7 +5108,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-core"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "blake3",
  "chrono",
@@ -5140,7 +5141,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-datadir"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "log",
  "rummage-proto",
@@ -5151,7 +5152,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-embed"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "libc",
  "log",
@@ -5170,7 +5171,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-extract"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "blake3",
  "cfb 0.15.0",
@@ -5194,7 +5195,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-index"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "blake3",
  "globset",
@@ -5210,7 +5211,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-litert"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "libloading 0.9.0",
  "thiserror 2.0.21",
@@ -5218,7 +5219,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-llama"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "libloading 0.9.0",
  "log",
@@ -5227,7 +5228,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-media"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "image",
  "log",
@@ -5241,7 +5242,7 @@ dependencies = [
 
 [[package]]
 name = "rummage-proto"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "serde",
  "serde_json",
@@ -6428,7 +6429,7 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-rummage-android"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "serde",
  "tauri",
